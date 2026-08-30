@@ -1,0 +1,40 @@
+{
+  "name": "dsh-seo-tool",
+  "version": "1.0.0",
+  "description": "SEO 优化工具插件 — 页面分析、Meta 标签生成、关键词提取、Sitemap 生成",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "client"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "dsh",
+    "seo",
+    "plugin",
+    "sitemap",
+    "meta-tags",
+    "keywords"
+  ],
+  "author": "qingshanjiluo",
+  "license": "MIT",
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
