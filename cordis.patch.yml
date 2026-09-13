@@ -1,0 +1,10 @@
+# dsh-seo-tool bundle layer: inserts the host tool plugin into a profile's
+# layer stack. Install with:
+#   npx -y @deepseek-ai/dsh plugin --profile web add @qingshanjiluo/dsh-seo-tool
+- insert:
+    - id: seo-tool
+      name: '@qingshanjiluo/dsh-seo-tool'
+      config:
+        siteUrl: https://example.com
+        changefreq: weekly
+        priority: 0.8

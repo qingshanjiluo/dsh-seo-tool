@@ -1,40 +1,50 @@
 {
-  "name": "dsh-seo-tool",
-  "version": "1.0.0",
-  "description": "SEO 优化工具插件 — 页面分析、Meta 标签生成、关键词提取、Sitemap 生成",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "name": "@qingshanjiluo/dsh-seo-tool",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: pure HTML on-page SEO analysis, head-metadata extraction, and sitemap.xml generation as model tools.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist",
-    "client"
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "cordis.patch.yml",
+    "README.md"
   ],
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "clean": "rm -rf dist"
+    "build": "tsc -p tsconfig.json && tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
-  "keywords": [
-    "dsh",
-    "seo",
-    "plugin",
-    "sitemap",
-    "meta-tags",
-    "keywords"
-  ],
+  "keywords": ["deepseek-harness", "dsh-plugin", "cordis", "seo", "sitemap", "meta-tags"],
   "author": "qingshanjiluo",
   "license": "MIT",
-  "dependencies": {
-    "zod": "^3.23.0"
-  },
-  "devDependencies": {
-    "typescript": "^5.5.0"
+  "engines": {
+    "node": "^22.19 || >=24"
   },
   "peerDependencies": {
-    "react": ">=18.0.0"
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6"
   },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "@types/node": "^22.10.0",
+    "tsdown": "^0.11.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
     }
   }
 }
